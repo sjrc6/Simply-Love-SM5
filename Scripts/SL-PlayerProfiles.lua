@@ -196,10 +196,6 @@ SaveProfileCustom = function(profile, dir)
 	for player in ivalues( GAMESTATE:GetHumanPlayers() ) do
 		if profile == PROFILEMAN:GetProfile(player) then
 			local pn = ToEnumShortString(player)
-			local screen = SCREENMAN:GetTopScreen()
-			if  SL[pn].PlayerOptionsStringKey then
-				SL[pn][SL[pn].PlayerOptionsStringKey] = GAMESTATE:GetPlayerState(player):GetPlayerOptionsString("ModsLevel_Preferred")
-			end
 			local output = {}
 			for k,v in pairs(SL[pn].ActiveModifiers) do
 				if permitted_profile_settings[k] and type(v)==permitted_profile_settings[k] then

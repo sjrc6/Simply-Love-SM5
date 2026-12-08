@@ -52,7 +52,7 @@ local MinimizeChart = function(chartString)
 		--      0000
 		--      StepMania will always generate the former since quarter notes are
 		--      the smallest quantization.
-		while not minimal and #measure % 2 == 0 do
+		while #measure > 0 and not minimal and #measure % 2 == 0 do
 			-- If every other line is all 0s, we can minimize the measure.
 			local allZeroes = true
 			for i=2, #measure, 2 do
